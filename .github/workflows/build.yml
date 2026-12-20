@@ -21,9 +21,7 @@ jobs:
       - name: Build
         working-directory: proj
         run: gradle assembleDebug --no-daemon
-      - name: Rename
-        run: cp proj/app/build/outputs/apk/debug/app-debug.apk Player.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-    
+          files: proj/app/build/outputs/apk/debug/*.apk
